@@ -1,0 +1,143 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-05-31T22:47:22Z"
+  generateName: image-checker-webhook-db9dd4576-
+  generation: 1
+  labels:
+    app: image-checker-webhook
+    pod-template-hash: db9dd4576
+  name: image-checker-webhook-db9dd4576-j5mf5
+  namespace: default
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: image-checker-webhook-db9dd4576
+    uid: 02510892-9b33-41c9-aa3a-250ce6bd39d9
+  resourceVersion: "3402"
+  uid: 98a77c64-0a1c-4249-8807-23bbd3102737
+spec:
+  containers:
+  - args:
+    - --cert=/etc/admission-controller/tls/tls.crt
+    - --key=/etc/admission-controller/tls/tls.key
+    image: kainlite/kube-image-bouncer:latest
+    imagePullPolicy: Always
+    name: image-checker-webhook
+    ports:
+    - containerPort: 1323
+      protocol: TCP
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/admission-controller/tls
+      name: tls-certs
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-dg2cc
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: controlplane
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: tls-certs
+    secret:
+      defaultMode: 420
+      secretName: image-checker-webhook-tls
+  - name: kube-api-access-dg2cc
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-05-31T22:47:24Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-05-31T22:47:22Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-05-31T22:47:24Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-05-31T22:47:24Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-05-31T22:47:22Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://4776267de2ac2bda18046c9250a45d4156ecf88e5c9573450a2e79c9eda57551
+    image: docker.io/kainlite/kube-image-bouncer:latest
+    imageID: docker.io/kainlite/kube-image-bouncer@sha256:3417cbf3170c4ed0594efee621825a8413c67a5d8716571a5f5fa8f8cbb2d657
+    lastState: {}
+    name: image-checker-webhook
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-05-31T22:47:24Z"
+    volumeMounts:
+    - mountPath: /etc/admission-controller/tls
+      name: tls-certs
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-dg2cc
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.244.23.189
+  hostIPs:
+  - ip: 10.244.23.189
+  observedGeneration: 1
+  phase: Running
+  podIP: 172.17.0.4
+  podIPs:
+  - ip: 172.17.0.4
+  qosClass: BestEffort
+  startTime: "2026-05-31T22:47:22Z"

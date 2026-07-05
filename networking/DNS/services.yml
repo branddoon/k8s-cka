@@ -1,0 +1,25 @@
+# web-service (namespace default)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+  namespace: default
+spec:
+  selector:
+    name: hr
+  ports:
+  - port: 80
+    targetPort: 80
+---
+# web-service-2 (namespace otro-ns)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service-2
+  namespace: otro-ns
+spec:
+  selector:
+    name: hr-2
+  ports:
+  - port: 80
+    targetPort: 80

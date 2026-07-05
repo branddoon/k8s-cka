@@ -1,0 +1,29 @@
+# pod web (namespace default)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: default
+  labels:
+    name: hr
+spec:
+  containers:
+  - name: web
+    image: nginx
+    ports:
+    - containerPort: 80
+---
+# pod web-2 (namespace otro-ns)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-2
+  namespace: otro-ns
+  labels:
+    name: hr-2
+spec:
+  containers:
+  - name: web-2
+    image: nginx
+    ports:
+    - containerPort: 80

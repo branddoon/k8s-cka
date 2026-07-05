@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: message
+  name: message
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: message
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: message
+    spec:
+      containers:
+      - image: nginx
+        name: message
+        resources: {}
+        ports:
+        - containerPort: 80
+status: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: message-service
+spec:
+  selector:
+    app: message
+  type: NodePort  
+  ports:
+    - protocol: TCP
+      port: 81
+      targetPort: 80
+      nodePort: 30081

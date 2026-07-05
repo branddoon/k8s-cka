@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mi-pod
+spec:
+  tolerations:
+    # Tolerate Taint
+    - key: "env"
+      operator: "Equal"
+      value: "production"
+      effect: "NoSchedule"
+    # Tolerate all key:value 
+    - key: "dedicated"
+      operator: "Exists"
+      effect: "NoExecute"
+      tolerationSeconds: 3600
+    # Tolerate all Tainsts
+    - operator: "Exists"
+  containers:
+    - name: nginx-server
+      image: nginx

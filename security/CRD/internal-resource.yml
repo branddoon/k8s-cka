@@ -1,0 +1,9 @@
+apiVersion: datasets.kodekloud.com/v1
+kind: Internal
+metadata:
+  name: my-internal
+  namespace: default
+spec:
+  internalLoad: "high"
+  range: 100
+  percentage: "75%"
