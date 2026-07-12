@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: logging-deployment
+  name: logging-deployment
+  namespace: logging-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logging-deployment
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: logging-deployment
+    spec:
+      volumes:
+      - name: log-volume
+        emptyDir: {}
+      containers:
+      - image: busybox
+        name: busybox
+        command: ["/bin/sh", "-c"]
+        args: 
+        - mkdir -p /var/log/app && while true; do echo "Log entry" >> /var/log/app/app.log; sleep 5; done
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+      - image: busybox
+        name: log-agent
+        command: ["/bin/sh", "-c"]
+        args: 
+        - touch /var/log/app/app.log && tail -f /var/log/app/app.log
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+status: {}

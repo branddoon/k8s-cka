@@ -1,0 +1,39 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      nginx.ingress.kubernetes.io/rewrite-target: /
+      nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    creationTimestamp: "2026-07-05T17:27:03Z"
+    generation: 2
+    name: ingress-wear-watch
+    namespace: app-space
+    resourceVersion: "3174"
+    uid: 09648572-9c68-40cd-944b-37b3fb2ad097
+  spec:
+    rules:
+    - http:
+        paths:
+        - backend:
+            service:
+              name: wear-service
+              port:
+                number: 8080
+          path: /wear
+          pathType: Prefix
+        - backend:
+            service:
+              name: video-service
+              port:
+                number: 8080
+          path: /stream
+          pathType: Prefix
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 172.20.79.244
+kind: List
+metadata:
+  resourceVersion: ""

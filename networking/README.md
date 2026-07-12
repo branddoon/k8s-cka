@@ -156,3 +156,10 @@ kubectl -n kube-system describe deployments.apps coredns | grep -A2 Args | grep 
 - Also there's a CM which contains DNS information about cluster
 
 kubectl describe cm coredns -n kube-system
+
+
+#### Ingress 
+
+kubectl get ingress
+
+kubectl get deploy ingress-nginx-controller -n ingress-nginx -o yaml | grep default
