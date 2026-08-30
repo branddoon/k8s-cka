@@ -1,11 +1,10 @@
-# pod web (namespace default)
 apiVersion: v1
 kind: Pod
 metadata:
-  name: web
+  name: front-end-1
   namespace: default
   labels:
-    name: hr
+    app: front-end-1
 spec:
   containers:
   - name: web
@@ -13,14 +12,26 @@ spec:
     ports:
     - containerPort: 80
 ---
-# pod web-2 (namespace otro-ns)
 apiVersion: v1
 kind: Pod
 metadata:
-  name: web-2
+  name: front-end-2
+  labels:
+    app: front-end-2
+spec:
+  containers:
+  - name: web-2
+    image: nginx
+    ports:
+    - containerPort: 80
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: front-end-3
   namespace: otro-ns
   labels:
-    name: hr-2
+    app: front-end-3
 spec:
   containers:
   - name: web-2

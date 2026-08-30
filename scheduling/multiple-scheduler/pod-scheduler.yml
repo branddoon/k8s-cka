@@ -11,7 +11,7 @@ spec:
   - command:
     - /usr/local/bin/kube-scheduler
     - --config=/etc/kubernetes/my-scheduler/my-scheduler-config.yaml
-    image: <use-correct-image>
+    image: registry.k8s.io/kube-scheduler:v1.30.0
     livenessProbe:
       httpGet:
         path: /healthz

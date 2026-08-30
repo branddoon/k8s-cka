@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: project-r500
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: desktop
+  namespace: project-r500
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: desktop
+  template:
+    metadata:
+      labels:
+        app: desktop
+    spec:
+      containers:
+        - name: desktop
+          image: hashicorp/http-echo
+          args:
+            - "-text=Hello from DESKTOP backend"
+          ports:
+            - containerPort: 5678
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: desktop-svc
+  namespace: project-r500
+spec:
+  selector:
+    app: desktop
+  ports:
+    - port: 80
+      targetPort: 5678
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mobile
+  namespace: project-r500
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mobile
+  template:
+    metadata:
+      labels:
+        app: mobile
+    spec:
+      containers:
+        - name: mobile
+          image: hashicorp/http-echo
+          args:
+            - "-text=Hello from MOBILE backend"
+          ports:
+            - containerPort: 5678
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mobile-svc
+  namespace: project-r500
+spec:
+  selector:
+    app: mobile
+  ports:
+    - port: 80
+      targetPort: 5678

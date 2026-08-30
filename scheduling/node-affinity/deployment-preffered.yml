@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-hdd-pod
+  labels:
+    app: dep-preffered-affinnity
+spec:
+  replicas: 20
+  selector:
+    matchLabels:
+      app: dep-preffered-affinnity
+  template:
+    metadata:
+      labels:
+        app: dep-preffered-affinnity
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 10
+            preference:
+              matchExpressions:
+              - key: zone
+                operator: In
+                values:
+                - m03
+          - weight: 10
+            preference:
+              matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                - ssd
+      containers:
+      - name: nginx
+        image: nginx

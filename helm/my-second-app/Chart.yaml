@@ -1,0 +1,6 @@
+apiVersion: v2
+name: simple-app-2
+description: A simple app 2 which is web server
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

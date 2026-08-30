@@ -1,4 +1,4 @@
-apiVersion: datasets.kodekloud.com/v1
+apiVersion: com.mycompany.mx/v1
 kind: Internal
 metadata:
   name: my-internal

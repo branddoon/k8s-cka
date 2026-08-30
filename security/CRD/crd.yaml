@@ -2,9 +2,9 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: internals.datasets.kodekloud.com 
+  name: internals.com.mycompany.mx
 spec:
-  group: datasets.kodekloud.com
+  group: com.mycompany.mx
   versions:
     - name: v1
       served: true

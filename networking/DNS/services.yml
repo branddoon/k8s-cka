@@ -6,7 +6,7 @@ metadata:
   namespace: default
 spec:
   selector:
-    name: hr
+    app: front-end-1
   ports:
   - port: 80
     targetPort: 80
@@ -19,7 +19,20 @@ metadata:
   namespace: otro-ns
 spec:
   selector:
-    name: hr-2
+    app: front-end-2
   ports:
   - port: 80
     targetPort: 80
+---
+# web-service-3 (namespace otro-ns)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service-3
+  namespace: otro-ns
+spec:
+  selector:
+    app: front-end-3
+  ports:
+  - port: 81
+    targetPort: 80    
