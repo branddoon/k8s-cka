@@ -2,14 +2,18 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: php-apache
+  labels:
+    goal: app-testing-purpose
 spec:
   selector:
     matchLabels:
       run: php-apache
+      env: stg
   template:
     metadata:
       labels:
         run: php-apache
+        env: stg
     spec:
       containers:
       - name: php-apache
@@ -28,8 +32,11 @@ metadata:
   name: php-apache
   labels:
     run: php-apache
+    env: stg
+    goal: app-testing-purpose
 spec:
   ports:
   - port: 80
   selector:
     run: php-apache
+    env: stg

@@ -50,3 +50,33 @@ sudo systemctl start containerd
 sleep 5
 sudo systemctl start kubelet
 sudo systemctl status kubelet
+
+#### Backup and restore | using kubernetes with etcd static pod 
+ 
+1. Take a snapshot 
+
+sudo etcdctl snapshot save backup.db \
+--endpoints=https://192.168.195.181:2379 \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/apiserver-etcd-client.crt \
+--key=/etc/kubernetes/pki/apiserver-etcd-client.key
+
+2. Verify status 
+
+sudo ectdutl snapshot status backup.db
+
+3. Restore
+
+sudo etcdutl snapshot restore backup-etcd.db --data-dir=/var/lib/etcd-restore
+
+4. Modify hostPath in kubernetes static pod yaml, pointing to the restore directory "etcd-restore"
+
+sudo grep -A3 "hostPath" /etc/kubernetes/manifests/etcd.yaml
+  - hostPath:
+      path: /etc/kubernetes/pki/etcd
+      type: DirectoryOrCreate
+    name: etcd-certs
+  - hostPath:
+      path: /var/lib/etcd-restore
+      type: DirectoryOrCreate
+    name: etcd-data
