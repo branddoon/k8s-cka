@@ -1,17 +1,32 @@
-#### Overriding CMD
-# 1. Whitout arguments use CM by default
-docker run mi-sleep
-# executes: sleep 5
+#### Overriding ENTRYPOINT and CMD: `my-sleep` example
 
-# 2. Overwriting CMD, sleeps ten seconds
-docker run mi-sleep 10
-# executes: sleep 10
+The image is built from this Dockerfile:
 
-# 3. Overwriting ENTRYPOINT
-docker run --entrypoint echo mi-sleep "hola mundo"
-# executes: echo "hola mundo"
+```dockerfile
+FROM busybox
+ENTRYPOINT ["sleep"]
+CMD ["5"]
 
+```
 
-#### From K8S
+### With Docker
 
+```bash
+# 1. No arguments: the default CMD is used
+docker run --rm my-sleep
+# runs: sleep 5
+
+# 2. Override CMD: arguments after the image name replace CMD
+docker run --rm my-sleep 10
+# runs: sleep 10
+
+# 3. Override ENTRYPOINT: --entrypoint replaces it, and the image's CMD is discarded
+docker run --rm --entrypoint echo my-sleep "hello world"
+# runs: echo "hello world"
+```
+
+### With Kubernetes
+
+```bash
  kubectl run my-sleep-pod --image=my-sleep --command --dry-run=client -o yaml -- echo "hi"
+```

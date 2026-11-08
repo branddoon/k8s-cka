@@ -1,28 +1,41 @@
 #### HPA - CPU utilization
 
 1. Create deployment and service of PHP image used for the example
-    kubectl apply -f php-deployment-and-service.yaml
+
+```bash
+$ kubectl apply -f php-deployment-and-service.yaml
+```
+
 2. Create hpa that inspects 50% of CPU utilization and increase replicas to 20 
-    kubectl autoscale deployment php-apache --cpu-percent=50 --min=1 --max=20
+
+```bash
+kubectl autoscale deployment php-apache --cpu-percent=50 --min=1 --max=20
+```
+
 3. Verify metrics server in cluster 
-    3.1 Obtain pod of metrics
-    kubectl get pods -n kube-system | grep metrics 
 
-    3.1.1
-    if error appears by metrics server can not establish connection with kubelet by TLS. Disable TLS in metrics pod (just for development purposes, not at prod site)
+4. Obtain pod of metrics
 
-    3.1.2 
-    Add in spec.containers[].args 
-     - --kubelet-insecure-tls 
+```bash
+$ kubectl get pods -n kube-system | grep metrics 
+```
 
-4. Once metrics server works, PHP service is UP and HPA is created. Create pod and send HTTP request to PHP service.
+5. if error appears by metrics server can not establish connection with kubelet by TLS. Disable TLS in metrics pod (just for development purposes, not at prod site)
 
+6. Add in ***spec.containers[].args*** the flag `--kubelet-insecure-tls` 
+
+7. Once metrics server works, PHP service is UP and HPA is created. Create pod and send HTTP request to PHP service.
+
+```bash
 kubectl run -it random-pod --image=busybox -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"
+```
 
-5. Verify how HPA works by watch 
+8. Verify how HPA works by watch 
 
-kubectl get hpa php-apache --watch
+```bash
+$ kubectl get hpa php-apache --watch
 
+#Runs: 
 NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
 php-apache   Deployment/php-apache   cpu: 0%/50%   1         10        1          49m
 php-apache   Deployment/php-apache   cpu: 173%/50%   1         10        1          49m
@@ -58,3 +71,4 @@ php-apache   Deployment/php-apache   cpu: 0%/50%     1         10        10     
 php-apache   Deployment/php-apache   cpu: 0%/50%     1         10        4          61m
 php-apache   Deployment/php-apache   cpu: 0%/50%     1         10        1          62m
 php-apache   Deployment/php-apache   cpu: 205%/50%   1         10        1          77m
+```

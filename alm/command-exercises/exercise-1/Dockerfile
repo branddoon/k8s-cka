@@ -4,7 +4,8 @@ WORKDIR /app
 COPY app.py .
 
 WORKDIR /tmp
-COPY tst.py . 
+COPY tst.py .
+COPY sh-tst.sh . 
 
 WORKDIR /app
 
