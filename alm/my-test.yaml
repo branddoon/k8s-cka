@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: my-test
+  name: my-test
+spec:
+  containers:
+  - image: busybox:latest
+    name: my-test
+    command:
+      - sh 
+      - -c 
+      - echo $APP_COLOR & sleep 3600
+    envFrom:
+      - configMapRef:
+          name: webapp-config-map
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
