@@ -5,13 +5,25 @@ Create a new deployment called nginx-deploy, with image nginx:1.16 and 1 replica
 
 #### Solution
 
-1. Create deployment
+**1. Create deployment**
 
-  kubectl create deployment nginx-deploy \
+```sh
+$  kubectl create deployment nginx-deploy \
   --image=nginx:1.16 \
   --replicas=1
+```
 
-2. Update image 
+**2. Update image** 
 
-  kubectl set image deployment/nginx-deploy \
-  nginx=nginx:1.17
+```sh
+$ kubectl set image deployment/nginx-deploy \
+nginx=nginx:1.17
+```
+
+***3. Validate**
+
+```sh
+$ kubectl rollout history deployment/nginx-deploy #should return 2 revisions
+
+$ kubectl kubectl rollout history deployment/nginx-deploy --revision=2 #should return your revision changes
+```

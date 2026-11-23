@@ -1,4 +1,4 @@
-#### Question 2
+### Question 2
 
 Create a deployment named logging-deployment in the namespace logging-ns with 1 replica, with the following specifications:
 
@@ -20,15 +20,21 @@ tail -f /var/log/app/app.log
 
 log-agent logs should display the entries logged by the main app-container.
 
-#### Solution 
+### Solution 
 
+**1. Generate a base manifest imperatively**
 
-1. Generate .yaml file using imperactive way.
+```sh
+kubectl create deployment logging-deployment \
+  --image=busybox \
+  --replicas=1 \
+  -n logging-ns \
+  --dry-run=client -o yaml > dep-1.yaml
+```
 
-kubectl create deployment logging-deployment --image=busybox -n logging-ns --replicas=1 --dry-run=client -o yaml -- > dep-1.yaml
+This generates:
 
-- It generates following template:
- 
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -52,3 +58,65 @@ spec:
         name: busybox
         resources: {}
 status: {}
+```
+
+**2. Edit the manifests**
+
+- Rename the container `busybox` → `app-container` and add its command.
+- Add the `log-agent` sidecar container.
+- Add the shared `emptyDir` volume and mount it in both containers.
+- Remove the empty fields (`strategy`, `resources`, `status`).
+
+Final `dep-1.yaml`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: logging-deployment
+  name: logging-deployment
+  namespace: logging-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logging-deployment
+  template:
+    metadata:
+      labels:
+        app: logging-deployment
+    spec:
+      volumes:
+      - name: log-volume
+        emptyDir: {}
+      containers:
+      - name: app-container
+        image: busybox
+        command: ["/bin/sh", "-c"]
+        args:
+        - mkdir -p /var/log/app && while true; do echo "Log entry" >> /var/log/app/app.log; sleep 5; done
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+      - name: log-agent
+        image: busybox
+        command: ["/bin/sh", "-c"]
+        args:
+        - touch /var/log/app/app.log && tail -f /var/log/app/app.log
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+```
+
+**3. Apply and verify**
+
+```sh
+kubectl apply -f dep-1.yaml
+
+# Pod should show 2/2 READY
+kubectl get pods -n logging-ns
+
+# Sidecar should print "Log entry" every 5 seconds
+kubectl logs deploy/logging-deployment -c log-agent -n logging-ns -f
+```

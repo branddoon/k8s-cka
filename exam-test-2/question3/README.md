@@ -12,17 +12,26 @@ Note: The ingress controller in this cluster is Traefik (Kubernetes Ingress NGIN
 
 Test app availablility using the following command:
 
-```bash
-curl -s http://kodekloud-ingress.app/
+```sh
+$ curl -s http://kodekloud-ingress.app/
 ```
 
 #### Solution 
 
-1.
+**1.Create ingress in the imperactive way**
 
-
-kubectl create ingress webapp-ingress \
+```sh
+$ kubectl create ingress webapp-ingress \
   --namespace=ingress-ns \
   --rule="kodekloud-ingress.app/=webapp-svc:80" \
   --class=nginx \
   --dry-run=client -o yaml
+```
+
+**2.Verify ingress and validate**
+
+```sh
+$ kubectl describe ingress webapp-ingress -n ingress-ns #should return your ingress
+
+$ curl https://kodekloud-ingress.app/ #should return nginx page
+```
