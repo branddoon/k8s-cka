@@ -1,8 +1,20 @@
 # ALM Kubernetes notes
 
+This section contains a brief explanation of how ALM (Application Lifecycle Management) in the kubernetes cluster. The section covers following topics:
+
+- Update and rollbacks
+- Commands and arguments 
+- Config maps 
+- Secrets 
+- HPA
+
 ## Updates and rollbacks
 
+In kubernetes during deployment, there are some specific requirements that probably force us to change the deployment. Update strategies can help us to find a solution. 
+
 ### Update strategies
+
+There are 2 principal strategies when deploying applications in kubernetes: 
 
 | Strategy        | What it does                                              | Downtime |
 |-----------------|-----------------------------------------------------------|----------|
@@ -28,18 +40,24 @@ spec:
 
 ### Trigger and follow an update
 
+Imagine that one of the requirements is change the image version of your app as a emergency. This can be done quicky as follows.
+
+1. Change the image
+
 ```bash
 # Change the image (creates a new revision)
 kubectl set image deployment/my-app my-app=my-app:2.0
+```
+2. Verify the status, revision, changes applied.
 
-# Record why it changed (shown in CHANGE-CAUSE in the history)
-kubectl annotate deployment/my-app kubernetes.io/change-cause="update to 2.0"
-
+```bash
 # Watch the rollout until it finishes
 kubectl rollout status deployment/my-app
 ```
 
 ### Rollback
+
+Some other specific commands that can help to change deployment to last version o other specific versions.
 
 ```bash
 # List all revisions
@@ -58,6 +76,10 @@ kubectl rollout undo deployment/my-app --to-revision=1
 > A rollback creates a new revision with the old pod template, so revision numbers keep increasing.
 
 ## Commands and arguments
+
+In Kubernetes, `command` and `args` override the default `ENTRYPOINT` and `CMD`
+defined in a container image, letting you change what the container runs
+without rebuilding the image.
 
 The container runs `ENTRYPOINT + CMD`. Docker and Kubernetes can override each part:
 
@@ -161,12 +183,16 @@ spec:
 
 ## Autoscaling: HPA and VPA
 
+In this section we'll focus on HPA and VPA. As follows, main diferences:
+
 | Autoscaler | What it changes                         | Built into Kubernetes |
 |------------|-----------------------------------------|-----------------------|
 | HPA        | Number of pods (replicas)               | Yes                   |
 | VPA        | CPU/memory requests of each pod         | No, must be installed |
 
 ### Horizontal Pod Autoscaler (HPA)
+
+HPA (Horizontal Pod Autoscaler) scales out/in: it changes the number of pod replicas in a Deployment, StatefulSet, or ReplicaSet.
 
 Requirements:
 - [metrics-server](https://github.com/kubernetes-sigs/metrics-server) running in the cluster
@@ -180,6 +206,8 @@ kubectl describe hpa my-app
 ```
 
 ### Vertical Pod Autoscaler (VPA)
+
+VPA (Vertical Pod Autoscaler) scales up/down: it changes the CPU/memory requests (and limits) of each pod.
 
 Requirement: the [VPA components](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) installed in the cluster.
 
