@@ -1,0 +1,16 @@
+# 06-team-a-route.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: app-a
+  namespace: team-a
+spec:
+  parentRefs:
+  - name: lab-gw
+    namespace: lab
+  hostnames: ["a.lab.local"]
+  rules:
+  - backendRefs:
+    - name: my-hsv-app
+      namespace: lab
+      port: 5678

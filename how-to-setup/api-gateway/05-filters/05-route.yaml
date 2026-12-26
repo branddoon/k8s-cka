@@ -1,0 +1,37 @@
+# 05-route.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: app-filter
+  namespace: lab
+spec:
+  parentRefs:
+  - name: lab-gw
+  hostnames: ["app.lab.local"]
+  rules:
+  # 301 redirect: /old/* -> /new/*  (client gets 301 + Location)
+  - matches:
+    - path: { type: PathPrefix, value: /old }
+    filters:
+    - type: RequestRedirect
+      requestRedirect:
+        path: { type: ReplacePrefixMatch, replacePrefixMatch: /new }
+        statusCode: 301
+
+  # Internal rewrite /api/* -> /*  + response header
+  - matches:
+    - path: { type: PathPrefix, value: /api }
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path: { type: ReplacePrefixMatch, replacePrefixMatch: / }
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        add:
+        - { name: x-lab, value: gateway-api }
+    backendRefs:
+    - { name: app-v1, port: 5678 }
+
+  # Default rule
+  - backendRefs:
+    - { name: app-v1, port: 5678 }

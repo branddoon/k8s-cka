@@ -1,0 +1,17 @@
+# 02-route.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: app-02
+  namespace: lab
+spec:
+  parentRefs:
+  - name: lab-gw
+  hostnames: ["app.lab.remote"]
+  rules:
+  - matches:
+    - path: { type: PathPrefix, value: /v2 }
+    backendRefs:
+    - { name: app-v1, port: 5678 }
+  - backendRefs:
+    - { name: app-v2, port: 5679 }
