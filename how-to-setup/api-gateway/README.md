@@ -105,18 +105,6 @@ Redirect flow:
 - **`ReplacePrefixMatch`**: replaces **only the prefix that matched** and keeps the rest. Requires a `type: PathPrefix` match.
 - **`ReplaceFullPath`**: replaces the entire path with a fixed value.
 
-With `PathPrefix: /api` and `replacePrefixMatch: /`:
-
-| Request | Resulting path |
-|---|---|
-| `/api` | `/` |
-| `/api/users` | `/users` |
-| `/api/users/7?x=1` | `/users/7?x=1` |
-
-With `replaceFullPath: /status`, any of those requests becomes `/status`.
-
-Works the same inside `URLRewrite` (internal change) and `RequestRedirect` (goes into `Location`).
-
 ### Match logic
 
 - Multiple entries in `matches` → **OR**.
